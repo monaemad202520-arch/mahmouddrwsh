@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>AI Training System</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Tahoma;
+    background: radial-gradient(circle at top,#0b1025,#05060c);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* container */
+.container{
+    width:920px;
+    background: rgba(255,255,255,0.05);
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 0 50px rgba(0,255,200,0.08);
+}
+
+/* title */
+h2{
+    text-align:center;
+    color:#00ffd5;
+    letter-spacing:2px;
+    text-shadow:0 0 10px rgba(0,255,213,0.6);
+}
+
+/* info */
+.info{
+    background: rgba(0,0,0,0.6);
+    padding:12px;
+    border-radius:10px;
+    color:#00ffd5;
+    margin-bottom:10px;
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* row */
+.row{
+    display:flex;
+    gap:10px;
+}
+
+/* card */
+.card{
+    flex:1;
+    background: rgba(255,255,255,0.06);
+    border-radius:12px;
+    padding:10px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+/* image */
+.card img{
+    width:100%;
+    height:120px;
+    object-fit:contain;
+    background:#070b18;
+    border-radius:10px;
+}
+
+/* output box */
+.box{
+    margin-top:15px;
+    background:#000;
+    padding:12px;
+    border-radius:10px;
+    min-height:150px;
+    font-family:monospace;
+    color:#00ff99;
+}
+
+/* status */
+.status{
+    text-align:center;
+    margin-top:10px;
+    color:#00ffd5;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🧠 AI Training System | نظام تدريب الذكاء الاصطناعي</h2>
+
+<div class="info">
+🧠 كيف يعمل الذكاء الاصطناعي؟<br>
+👉 يدخل البيانات (صور / نص / أرقام)<br>
+👉 يحللها خطوة خطوة<br>
+👉 يستخرج الخصائص<br>
+👉 يتعلم النمط<br>
+👉 ثم يعطي النتيجة النهائية
+</div>
+
+<div class="row">
+
+<div class="card" onclick="run('phone')">
+<img src="https://www.pngarts.com/files/3/Smartphone-Mobile-PNG-Image-Background.png">
+<div>📱 Phone</div>
+</div>
+
+<div class="card" onclick="run('text')">
+<img src="https://img.youm7.com/ArticleImgs/2022/3/29/42644-%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%AF%D8%B1%D9%88%D9%8A%D8%B4.jpeg">
+<div>📖 Text</div>
+</div>
+
+<div class="card" onclick="run('data')">
+<img src="https://powerbi.company/cdn/shop/files/Screenshot2024-11-19090752.png?v=1731996541&width=1946">
+<div>📊 Data</div>
+</div>
+
+</div>
+
+<div class="status" id="status">
+🟢 AI Engine Ready | النظام جاهز للعمل
+</div>
+
+<div class="box" id="box">
+اضغط على أي عنصر لبدء التدريب...
+</div>
+
+</div>
+
+<script>
+
+const box = document.getElementById("box");
+const status = document.getElementById("status");
+
+function sleep(ms){
+    return new Promise(r => setTimeout(r, ms));
+}
+
+async function run(type){
+
+box.innerHTML = "";
+status.innerText = "⚙ AI is processing... | جاري التحليل";
+
+let steps = [];
+let result = "";
+
+/* PHONE */
+if(type === "phone"){
+steps = [
+"📥 Input: Image received | تم إدخال الصورة",
+"🔍 Analyzing image | تحليل الصورة",
+"🧠 Extracting features | استخراج الخصائص",
+"🎯 Classification: Smartphone | تصنيف: هاتف ذكي"
+];
+
+result = "✔ AI Learned: Object Recognition | تعلم التعرف على الأشياء";
+}
+
+/* TEXT */
+if(type === "text"){
+steps = [
+"📥 Input: Text received | تم إدخال النص",
+"🔍 Language analysis | تحليل اللغة",
+"🧠 Understanding meaning | فهم المعنى",
+"🎯 Classification: Literary Text | نص أدبي"
+];
+
+result = "✔ AI Learned: NLP Understanding | تعلم معالجة اللغة";
+}
+
+/* DATA */
+if(type === "data"){
+steps = [
+"📥 Input: Dataset loaded | تحميل البيانات",
+"🔍 Processing data | معالجة البيانات",
+"🧠 Finding patterns | اكتشاف الأنماط",
+"🎯 Classification: Data Insight | تحليل بيانات"
+];
+
+result = "✔ AI Learned: Data Analysis | تعلم تحليل البيانات";
+}
+
+/* step by step */
+for(let i=0;i<steps.length;i++){
+    box.innerHTML += steps[i] + "<br>";
+    await sleep(1400);
+}
+
+box.innerHTML += "<br><b style='color:#00ffd5'>" + result + "</b>";
+
+status.innerText = "✅ Training Completed | اكتمل التدريب";
+
+}
+
+</script>
+
+</body>
+</html>
